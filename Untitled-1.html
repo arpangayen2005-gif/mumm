@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiss Day Special 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #ffdde1);
+  color: white;
+  text-align: center;
+}
+
+/* Slides */
+.slide {
+  display: none;
+  height: 100vh;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.active {
+  display: flex;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.message {
+  font-size: 18px;
+  max-width: 500px;
+  min-height: 120px;
+}
+
+button {
+  padding: 10px 25px;
+  margin: 15px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.next, .prev {
+  background: white;
+  color: #ff4d6d;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background: white;
+  color: #ff4d6d;
+  position: absolute;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="slide active"><h1>Happy Kiss Day Mummam 💋</h1><div class="message"></div><button class="next">Next ❤️</button></div>
+<div class="slide"><h1>Slide 2</h1><div class="message"></div><button class="prev">Back</button><button class="next">Next ❤️</button></div>
+<div class="slide"><h1>Slide 3</h1><div class="message"></div><button class="prev">Back</button><button class="next">Next ❤️</button></div>
+<div class="slide"><h1>Slide 4</h1><div class="message"></div><button class="prev">Back</button><button class="next">Next ❤️</button></div>
+<div class="slide"><h1>Slide 5</h1><div class="message"></div><button class="prev">Back</button><button class="next">Next ❤️</button></div>
+<div class="slide"><h1>Slide 6</h1><div class="message"></div><button class="prev">Back</button><button class="next">Next ❤️</button></div>
+<div class="slide"><h1>Slide 7</h1><div class="message"></div><button class="prev">Back</button><button class="next">Next ❤️</button></div>
+<div class="slide"><h1>Slide 8</h1><div class="message"></div><button class="prev">Back</button><button class="next">Next ❤️</button></div>
+<div class="slide"><h1>Slide 9</h1><div class="message"></div><button class="prev">Back</button><button class="next">Next ❤️</button></div>
+<div class="slide"><h1>Slide 10</h1><div class="message"></div><button class="prev">Back</button><button class="next">Next ❤️</button></div>
+<div class="slide"><h1>Slide 11</h1><div class="message"></div><button class="prev">Back</button><button class="next">Next ❤️</button></div>
+
+<div class="slide">
+  <h1>Pre Happy Valentine’s Day 💖</h1>
+  <div class="message"></div>
+  <button id="yesBtn">Yes 😘</button>
+  <button id="noBtn">No 🙈</button>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const messages = [
+"Mummam... today is Kiss Day and my heart only thinks of you.",
+"If I could, I would gently hold your hands right now.",
+"Look into your eyes and forget the whole world.",
+"Because when I’m with you… nothing else matters.",
+"Your smile is my favorite sunrise.",
+"Your voice is my favorite melody.",
+"Every little moment with you feels magical.",
+"You make my ordinary days feel extraordinary.",
+"I don’t just like you… I adore you deeply.",
+"Before Valentine’s Day even begins… I already choose you.",
+"I want my every Kiss Day to be with you.",
+"So tell me Mummam… Will you kiss me back? 💋"
+];
+
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(index){
+  slides.forEach(slide => slide.classList.remove("active"));
+  slides[index].classList.add("active");
+  typeText(index);
+}
+
+function typeText(index){
+  const msgDiv = slides[index].querySelector(".message");
+  msgDiv.innerHTML = "";
+  let text = messages[index];
+  let i = 0;
+  function typing(){
+    if(i < text.length){
+      msgDiv.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, 35);
+    }
+  }
+  typing();
+}
+
+document.addEventListener("click", function(e){
+  if(e.target.classList.contains("next")){
+    if(current < slides.length - 1){
+      current++;
+      showSlide(current);
+    }
+  }
+  if(e.target.classList.contains("prev")){
+    if(current > 0){
+      current--;
+      showSlide(current);
+    }
+  }
+});
+
+document.getElementById("yesBtn").onclick = function(){
+  document.getElementById("bgMusic").play();
+  alert("She kissed you back 😍💖");
+};
+
+const noBtn = document.getElementById("noBtn");
+noBtn.onmouseover = function(){
+  noBtn.style.left = Math.random()*80 + "vw";
+  noBtn.style.top = Math.random()*80 + "vh";
+};
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = Math.random()*20 + 10 + "px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+showSlide(0);
+</script>
+
+</body>
+</html>
